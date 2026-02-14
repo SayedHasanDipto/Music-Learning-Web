@@ -1,0 +1,1383 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>গান গাওয়ার ইন্টারঅ্যাক্টিভ গাইড 🎤</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'SolaimanLipi', 'Kalpurush', Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+        
+        .header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+        
+        .controls {
+            background: #f8f9fa;
+            padding: 20px;
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            justify-content: center;
+            border-bottom: 2px solid #dee2e6;
+        }
+        
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 25px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        
+        .btn-success {
+            background: linear-gradient(135deg, #84fab0 0%, #8fd3f4 100%);
+            color: #333;
+        }
+        
+        .btn-info {
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+            color: #333;
+        }
+        
+        .content {
+            padding: 30px;
+        }
+        
+        .section {
+            margin-bottom: 40px;
+            opacity: 0;
+            animation: fadeIn 0.5s ease forwards;
+        }
+        
+        @keyframes fadeIn {
+            to {
+                opacity: 1;
+            }
+        }
+        
+        .section-header {
+            background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+            color: white;
+            padding: 15px 20px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            font-size: 1.5em;
+            font-weight: bold;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        
+        .lyric-line {
+            background: #fff;
+            border: 2px solid #e9ecef;
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 15px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .lyric-line:hover {
+            border-color: #667eea;
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.2);
+            transform: translateX(5px);
+        }
+        
+        .lyric-line.active {
+            background: linear-gradient(135deg, #667eea15 0%, #764ba215 100%);
+            border-color: #667eea;
+        }
+        
+        .lyric-text {
+            font-size: 1.3em;
+            font-weight: bold;
+            color: #2d3748;
+            margin-bottom: 15px;
+            line-height: 1.6;
+        }
+        
+        .guide-info {
+            display: grid;
+            gap: 10px;
+        }
+        
+        .guide-item {
+            display: flex;
+            align-items: start;
+            padding: 10px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            border-left: 4px solid #667eea;
+        }
+        
+        .guide-icon {
+            font-size: 1.5em;
+            margin-right: 10px;
+            min-width: 30px;
+        }
+        
+        .guide-content {
+            flex: 1;
+        }
+        
+        .guide-label {
+            font-weight: bold;
+            color: #667eea;
+            margin-bottom: 3px;
+        }
+        
+        .guide-text {
+            color: #495057;
+            line-height: 1.5;
+        }
+        
+        .tips-box {
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            padding: 20px;
+            border-radius: 15px;
+            margin-top: 30px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        
+        .tips-box h3 {
+            color: #d63031;
+            margin-bottom: 15px;
+            font-size: 1.5em;
+        }
+        
+        .tips-box ul {
+            list-style: none;
+            padding-left: 0;
+        }
+        
+        .tips-box li {
+            padding: 10px;
+            margin-bottom: 8px;
+            background: white;
+            border-radius: 8px;
+            line-height: 1.6;
+        }
+        
+        .tips-box li:before {
+            content: "✨ ";
+            color: #f093fb;
+            font-size: 1.2em;
+        }
+        
+        .volume-indicator {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 10px;
+        }
+        
+        .volume-bar {
+            flex: 1;
+            height: 20px;
+            background: #e9ecef;
+            border-radius: 10px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .volume-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #84fab0 0%, #8fd3f4 50%, #f093fb 100%);
+            border-radius: 10px;
+            transition: width 0.3s ease;
+        }
+        
+        .emotion-tag {
+            display: inline-block;
+            padding: 5px 15px;
+            background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+            color: white;
+            border-radius: 20px;
+            font-size: 0.9em;
+            margin: 5px 5px 5px 0;
+            font-weight: bold;
+        }
+        
+        .show-simple {
+            display: block;
+        }
+        
+        .show-detailed {
+            display: none;
+        }
+        
+        .detailed-mode .show-simple {
+            display: none;
+        }
+        
+        .detailed-mode .show-detailed {
+            display: block;
+        }
+        
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.8em;
+            }
+            
+            .lyric-text {
+                font-size: 1.1em;
+            }
+            
+            .controls {
+                flex-direction: column;
+            }
+            
+            .btn {
+                width: 100%;
+            }
+        }
+        
+        .progress-tracker {
+            position: sticky;
+            top: 0;
+            background: white;
+            padding: 15px;
+            border-bottom: 2px solid #dee2e6;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .progress-bar {
+            height: 30px;
+            background: #e9ecef;
+            border-radius: 15px;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            width: 0%;
+            transition: width 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎤 তোমার জন্য - গাওয়ার গাইড</h1>
+            <p>প্রতিটি লাইন কিভাবে গাইবেন তা এখানে শিখুন</p>
+        </div>
+        
+        <div class="controls">
+            <button class="btn btn-primary" onclick="toggleDetailMode()">
+                <span id="detailBtnText">বিস্তারিত গাইড দেখুন</span>
+            </button>
+            <button class="btn btn-success" onclick="scrollToSection('verse1')">Verse 1</button>
+            <button class="btn btn-success" onclick="scrollToSection('chorus')">Chorus (মূল অংশ)</button>
+            <button class="btn btn-success" onclick="scrollToSection('bridge')">Bridge</button>
+            <button class="btn btn-info" onclick="resetProgress()">রিসেট করুন</button>
+        </div>
+        
+        <div class="progress-tracker">
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill">0%</div>
+            </div>
+        </div>
+        
+        <div class="content" id="mainContent">
+            
+            <!-- VERSE 1 -->
+            <div class="section" id="verse1">
+                <div class="section-header">🎵 Verse 1 - শুরুর অংশ (নরম ও মিষ্টি)</div>
+                
+                <div class="lyric-line" onclick="markComplete(this)">
+                    <div class="lyric-text">তোমার চোখে যে স্বপ্ন দেখি আমি</div>
+                    <div class="guide-info show-simple">
+                        <div class="guide-item">
+                            <div class="guide-icon">🎵</div>
+                            <div class="guide-content">
+                                <div class="guide-text">নরমভাবে শুরু করুন, স্বপ্নিল ভাব</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="guide-info show-detailed">
+                        <div class="guide-item">
+                            <div class="guide-icon">🎵</div>
+                            <div class="guide-content">
+                                <div class="guide-label">স্টাইল</div>
+                                <div class="guide-text">খুব নরমভাবে শুরু করুন, স্বপ্নিল ভাব নিয়ে</div>
+                            </div>
+                        </div>
+                        <div class="guide-item">
+                            <div class="guide-icon">💡</div>
+                            <div class="guide-content">
+                                <div class="guide-label">টিপস</div>
+                                <div class="guide-text">"তোমার" শব্দটা একটু লম্বা করে উচ্চারণ করুন</div>
+                            </div>
+                        </div>
+                        <div class="guide-item">
+                            <div class="guide-icon">🫁</div>
+                            <div class="guide-content">
+                                <div class="guide-label">শ্বাস</div>
+                                <div class="guide-text">লাইনের শেষে হালকা শ্বাস নিন</div>
+                            </div>
+                        </div>
+                        <div class="guide-item">
+                            <div class="guide-icon">❤️</div>
+                            <div class="guide-content">
+                                <div class="guide-label">আবেগ</div>
+                                <div class="guide-text"><span class="emotion-tag">স্বপ্নিল</span><span class="emotion-tag">মিষ্টি</span></div>
+                            </div>
+                        </div>
+                        <div class="volume-indicator">
+                            <span>ভলিউম:</span>
+                            <div class="volume-bar">
+                                <div class="volume-fill" style="width: 50%"></div>
+                            </div>
+                            <span>50%</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="lyric-line" onclick="markComplete(this)">
+                    <div class="lyric-text">মনের মাঝে লুকিয়ে রাখি সব কথা</div>
+                    <div class="guide-info show-simple">
+                        <div class="guide-item">
+                            <div class="guide-icon">🎵</div>
+                            <div class="guide-content">
+                                <div class="guide-text">একই নরম টোন, "লুকিয়ে" তে রহস্যময় ভাব</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="guide-info show-detailed">
+                        <div class="guide-item">
+                            <div class="guide-icon">🎵</div>
+                            <div class="guide-content">
+                                <div class="guide-label">স্টাইল</div>
+                                <div class="guide-text">একই নরম টোন বজায় রাখুন</div>
+                            </div>
+                        </div>
+                        <div class="guide-item">
+                            <div class="guide-icon">💡</div>
+                            <div class="guide-content">
+                                <div class="guide-label">টিপস</div>
+                                <div class="guide-text">"লুকিয়ে" শব্দে একটু রহস্যময় ভাব আনুন</div>
+                            </div>
+                        </div>
+                        <div class="guide-item">
+                            <div class="guide-icon">❤️</div>
+                            <div class="guide-content">
+                                <div class="guide-text"><span class="emotion-tag">লজ্জা লজ্জা</span><span class="emotion-tag">কিউট</span></div>
+                            </div>
+                        </div>
+                        <div class="volume-indicator">
+                            <span>ভলিউম:</span>
+                            <div class="volume-bar">
+                                <div class="volume-fill" style="width: 50%"></div>
+                            </div>
+                            <span>50%</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="lyric-line" onclick="markComplete(this)">
+                    <div class="lyric-text">হাসিমুখে তুমি যখন তাকাও</div>
+                    <div class="guide-info show-simple">
+                        <div class="guide-item">
+                            <div class="guide-icon">🎵</div>
+                            <div class="guide-content">
+                                <div class="guide-text">হাসির ভাব নিয়ে, "তুমি" তে জোর দিন</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="guide-info show-detailed">
+                        <div class="guide-item">
+                            <div class="guide-icon">🎵</div>
+                            <div class="guide-content">
+                                <div class="guide-label">স্টাইল</div>
+                                <div class="guide-text">একটু হাসির ভাব নিয়ে গান</div>
+                            </div>
+                        </div>
+                        <div class="guide-item">
+                            <div class="guide-icon">💡</div>
+                            <div class="guide-content">
+                                <div class="guide-label">টিপস</div>
+                                <div class="guide-text">"তুমি" শব্দটায় একটু জোর দিন</div>
+                            </div>
+                        </div>
+                        <div class="guide-item">
+                            <div class="guide-icon">❤️</div>
+                            <div class="guide-content">
+                                <div class="guide-text"><span class="emotion-tag">খুশি</span><span class="emotion-tag">উজ্জ্বল</span></div>
+                            </div>
+                        </div>
+                        <div class="volume-indicator">
+                            <span>ভলিউম:</span>
+                            <div class="volume-bar">
+                                <div class="volume-fill" style="width: 55%"></div>
+                            </div>
+                            <span>55%</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="lyric-line" onclick="markComplete(this)">
+                    <div class="lyric-text">হৃদয় আমার করে দুরু দুরু</div>
+                    <div class="guide-info show-simple">
+                        <div class="guide-item">
+                            <div class="guide-icon">🎵</div>
+                            <div class="guide-content">
+                                <div class="guide-text">"দুরু দুরু" কিউটলি বলুন, প্লেফুল</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="guide-info show-detailed">
+                        <div class="guide-item">
+                            <div class="guide-icon">🎵</div>
+                            <div class="guide-content">
+                                <div class="guide-label">স্টাইল</div>
+                                <div class="guide-text">"দুরু দুরু" কিউটলি বলুন (দ্রুত নয়)</div>
+                            </div>
+                        </div>
+                        <div class="guide-item">
+                            <div class="guide-icon">💡</div>
+                            <div class="guide-content">
+                                <div class="guide-label">টিপস</div>
+                                <div class="guide-text">এই লাইনে একটু প্লেফুল হতে পারেন</div>
+                            </div>
+                        </div>
+                        <div class="guide-item">
+                            <div class="guide-icon">❤️</div>
+                            <div class="guide-content">
+                                <div class="guide-text"><span class="emotion-tag">উত্তেজিত</span><span class="emotion-tag">প্রেমে পড়া</span></div>
+                            </div>
+                        </div>
+                        <div class="volume-indicator">
+                            <span>ভলিউম:</span>
+                            <div class="volume-bar">
+                                <div class="volume-fill" style="width: 60%"></div>
+                            </div>
+                            <span>60%</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="lyric-line" onclick="markComplete(this)">
+                    <div class="lyric-text">তোমার ছোঁয়া যেন মেঘের মতো</div>
+                    <div class="guide-info show-simple">
+                        <div class="guide-item">
+                            <div class="guide-icon">🎵</div>
+                            <div class="guide-content">
+                                <div class="guide-text">নরম, স্বপ্নিল - "মেঘের মতো" ভাসিয়ে বলুন</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="guide-info show-detailed">
+                        <div class="guide-item">
+                            <div class="guide-icon">🎵</div>
+                            <div class="guide-content">
+                                <div class="guide-label">স্টাইল</div>
+                                <div class="guide-text">নরম, স্বপ্নিল</div>
+                            </div>
+                        </div>
+                        <div class="guide-item">
+                            <div class="guide-icon">💡</div>
+                            <div class="guide-content">
+                                <div class="guide-label">টিপস</div>
+                                <div class="guide-text">"মেঘের মতো" - শব্দগুলো ভাসিয়ে বলুন</div>
+                            </div>
+                        </div>
+                        <div class="guide-item">
+                            <div class="guide-icon">❤️</div>
+                            <div class="guide-content">
+                                <div class="guide-text"><span class="emotion-tag">কল্পনায় হারিয়ে যাওয়া</span></div>
+                            </div>
+                        </div>
+                        <div class="volume-indicator">
+                            <span>ভলিউম:</span>
+                            <div class="volume-bar">
+                                <div class="volume-fill" style="width: 50%"></div>
+                            </div>
+                            <span>50%</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="lyric-line" onclick="markComplete(this)">
+                    <div class="lyric-text">আকাশে ভাসি, ভুলে যাই সব ব্যথা</div>
+                    <div class="guide-info show-simple">
+                        <div class="guide-item">
+                            <div class="guide-icon">🎵</div>
+                            <div class="guide-content">
+                                <div class="guide-text">ভলিউম বাড়ান, "আকাশে ভাসি" উচ্চতা অনুভব করান</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="guide-info show-detailed">
+                        <div class="guide-item">
+                            <div class="guide-icon">🎵</div>
+                            <div class="guide-content">
+                                <div class="guide-label">স্টাইল</div>
+                                <div class="guide-text">একটু ভলিউম বাড়ান</div>
+                            </div>
+                        </div>
+                        <div class="guide-item">
+                            <div class="guide-icon">💡</div>
+                            <div class="guide-content">
+                                <div class="guide-label">টিপস</div>
+                                <div class="guide-text">"আকাশে ভাসি" - উচ্চতা অনুভব করান</div>
+                            </div>
+                        </div>
+                        <div class="guide-item">
+                            <div class="guide-icon">🫁</div>
+                            <div class="guide-content">
+                                <div class="guide-label">শ্বাস</div>
+                                <div class="guide-text">লাইন শেষে গভীর শ্বাস নিন (প্রি-কোরাসের জন্য)</div>
+                            </div>
+                        </div>
+                        <div class="volume-indicator">
+                            <span>ভলিউম:</span>
+                            <div class="volume-bar">
+                                <div class="volume-fill" style="width: 65%"></div>
+                            </div>
+                            <span>65%</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- PRE-CHORUS -->
+            <div class="section" id="prechorus">
+                <div class="section-header">🎼 Pre-Chorus - কোরাসের আগের অংশ (আবেগ বাড়ান)</div>
+                
+                <div class="lyric-line" onclick="markComplete(this)">
+                    <div class="lyric-text">কী যে হয়েছে এই মনটা জানে না</div>
+                    <div class="guide-info show-simple">
+                        <div class="guide-item">
+                            <div class="guide-icon">🎵</div>
+                            <div class="guide-content">
+                                <div class="guide-text">জিজ্ঞাসু ভাব, "কী যে" প্রশ্নবোধক টোন</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="guide-info show-detailed">
+                        <div class="guide-item">
+                            <div class="guide-icon">🎵</div>
+                            <div class="guide-content">
+                                <div class="guide-label">স্টাইল</div>
+                                <div class="guide-text">একটু জিজ্ঞাসু ভাব নিয়ে</div>
+                            </div>
+                        </div>
+                        <div class="guide-item">
+                            <div class="guide-icon">💡</div>
+                            <div class="guide-content">
+                                <div class="guide-label">টিপস</div>
+                                <div class="guide-text">"কী যে" - প্রশ্নবোধক টোন</div>
+                            </div>
+                        </div>
+                        <div class="guide-item">
+                            <div class="guide-icon">❤️</div>
+                            <div class="guide-content">
+                                <div class="guide-text"><span class="emotion-tag">বিভ্রান্ত</span><span class="emotion-tag">সুখী</span></div>
+                            </div>
+                        </div>
+                        <div class="volume-indicator">
+                            <span>ভলিউম:</span>
+                            <div class="volume-bar">
+                                <div class="volume-fill" style="width: 70%"></div>
+                            </div>
+                            <span>70%</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="lyric-line" onclick="markComplete(this)">
+                    <div class="lyric-text">তোমার কাছে টানে আমায় বারবার</div>
+                    <div class="guide-info show-simple">
+                        <div class="guide-item">
+                            <div class="guide-icon">🎵</div>
+                            <div class="guide-content">
+                                <div class="guide-text">ভলিউম বাড়ান, "বারবার" পুনরাবৃত্তির ভাব</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="guide-info show-detailed">
+                        <div class="guide-item">
+                            <div class="guide-icon">🎵</div>
+                            <div class="guide-content">
+                                <div class="guide-label">স্টাইল</div>
+                                <div class="guide-text">ভলিউম একটু বাড়ান</div>
+                            </div>
+                        </div>
+                        <div class="guide-item">
+                            <div class="guide-icon">💡</div>
+                            <div class="guide-content">
+                                <div class="guide-label">টিপস</div>
+                                <div class="guide-text">"বারবার" - দুইবার পুনরাবৃত্তির ভাব</div>
+                            </div>
+                        </div>
+                        <div class="guide-item">
+                            <div class="guide-icon">❤️</div>
+                            <div class="guide-content">
+                                <div class="guide-text"><span class="emotion-tag">আকর্ষণ</span><span class="emotion-tag">টান</span></div>
+                            </div>
+                        </div>
+                        <div class="volume-indicator">
+                            <span>ভলিউম:</span>
+                            <div class="volume-bar">
+                                <div class="volume-fill" style="width: 75%"></div>
+                            </div>
+                            <span>75%</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="lyric-line" onclick="markComplete(this)">
+                    <div class="lyric-text">তুমি ছাড়া এই পৃথিবী শূন্য লাগে</div>
+                    <div class="guide-info show-simple">
+                        <div class="guide-item">
+                            <div class="guide-icon">🎵</div>
+                            <div class="guide-content">
+                                <div class="guide-text">আবেগময়, "শূন্য লাগে" লম্বা করুন</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="guide-info show-detailed">
+                        <div class="guide-item">
+                            <div class="guide-icon">🎵</div>
+                            <div class="guide-content">
+                                <div class="guide-label">স্টাইল</div>
+                                <div class="guide-text">আবেগময়, একটু দুঃখের ছোঁয়া</div>
+                            </div>
+                        </div>
+                        <div class="guide-item">
+                            <div class="guide-icon">💡</div>
+                            <div class="guide-content">
+                                <div class="guide-label">টিপস</div>
+                                <div class="guide-text">"শূন্য লাগে" - শব্দ দুটো একটু লম্বা করুন</div>
+                            </div>
+                        </div>
+                        <div class="guide-item">
+                            <div class="guide-icon">❤️</div>
+                            <div class="guide-content">
+                                <div class="guide-text"><span class="emotion-tag">গভীর আবেগ</span></div>
+                            </div>
+                        </div>
+                        <div class="volume-indicator">
+                            <span>ভলিউম:</span>
+                            <div class="volume-bar">
+                                <div class="volume-fill" style="width: 80%"></div>
+                            </div>
+                            <span>80%</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="lyric-line" onclick="markComplete(this)">
+                    <div class="lyric-text">বলো না কেন, কী এই মায়া?</div>
+                    <div class="guide-info show-simple">
+                        <div class="guide-item">
+                            <div class="guide-icon">🎵</div>
+                            <div class="guide-content">
+                                <div class="guide-text">প্রশ্নবোধক, "মায়া" শেষে থামুন - কোরাস আসছে!</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="guide-info show-detailed">
+                        <div class="guide-item">
+                            <div class="guide-icon">🎵</div>
+                            <div class="guide-content">
+                                <div class="guide-label">স্টাইল</div>
+                                <div class="guide-text">প্রশ্নবোধক, কোরাসের দিকে বিল্ড আপ</div>
+                            </div>
+                        </div>
+                        <div class="guide-item">
+                            <div class="guide-icon">💡</div>
+                            <div class="guide-content">
+                                <div class="guide-label">টিপস</div>
+                                <div class="guide-text">"মায়া" শব্দটা শেষ করে একটু থামুন</div>
+                            </div>
+                        </div>
+                        <div class="guide-item">
+                            <div class="guide-icon">🫁</div>
+                            <div class="guide-content">
+                                <div class="guide-label">শ্বাস ⚠️</div>
+                                <div class="guide-text">এখানে ভালো শ্বাস নিন - কোরাস আসছে!</div>
+                            </div>
+                        </div>
+                        <div class="volume-indicator">
+                            <span>ভলিউম:</span>
+                            <div class="volume-bar">
+                                <div class="volume-fill" style="width: 85%"></div>
+                            </div>
+                            <span>85%</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- CHORUS -->
+            <div class="section" id="chorus">
+                <div class="section-header">⭐ CHORUS - মূল অংশ (সবচেয়ে গুরুত্বপূর্ণ!)</div>
+                
+                <div class="lyric-line" onclick="markComplete(this)">
+                    <div class="lyric-text">তোমার সাথে হাঁটতে চাই আমি</div>
+                    <div class="guide-info show-simple">
+                        <div class="guide-item">
+                            <div class="guide-icon">⭐</div>
+                            <div class="guide-content">
+                                <div class="guide-text">পূর্ণ ভয়েস! মেইন লাইন - সবচেয়ে ভালো করে গান!</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="guide-info show-detailed">
+                        <div class="guide-item">
+                            <div class="guide-icon">🎵</div>
+                            <div class="guide-content">
+                                <div class="guide-label">স্টাইল</div>
+                                <div class="guide-text">পূর্ণ ভয়েসে, ক্লিয়ার এবং জোরালো</div>
+                            </div>
+                        </div>
+                        <div class="guide-item">
+                            <div class="guide-icon">⭐</div>
+                            <div class="guide-content">
+                                <div class="guide-label">গুরুত্বপূর্ণ!</div>
+                                <div class="guide-text">এটা মেইন লাইন - সবচেয়ে ভালো করে গান। সবাই এটা মনে রাখবে!</div>
+                            </div>
+                        </div>
+                        <div class="guide-item">
+                            <div class="guide-icon">❤️</div>
+                            <div class="guide-content">
+                                <div class="guide-text"><span class="emotion-tag">খুশি</span><span class="emotion-tag">আত্মবিশ্বাসী</span></div>
+                            </div>
+                        </div>
+                        <div class="volume-indicator">
+                            <span>ভলিউম:</span>
+                            <div class="volume-bar">
+                                <div class="volume-fill" style="width: 95%"></div>
+                            </div>
+                            <span>95%</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="lyric-line" onclick="markComplete(this)">
+                    <div class="lyric-text">চাঁদের আলোর পথে, রাত জুড়ে</div>
+                    <div class="guide-info show-simple">
+                        <div class="guide-item">
+                            <div class="guide-icon">🎵</div>
+                            <div class="guide-content">
+                                <div class="guide-text">স্বপ্নিল, রোমান্টিক - "চাঁদের আলোর" নরম</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="guide-info show-detailed">
+                        <div class="guide-item">
+                            <div class="guide-icon">🎵</div>
+                            <div class="guide-content">
+                                <div class="guide-label">স্টাইল</div>
+                                <div class="guide-text">স্বপ্নিল, রোমান্টিক</div>
+                            </div>
+                        </div>
+                        <div class="guide-item">
+                            <div class="guide-icon">💡</div>
+                            <div class="guide-content">
+                                <div class="guide-label">টিপস</div>
+                                <div class="guide-text">"চাঁদের আলোর" - নরম উচ্চারণ</div>
+                            </div>
+                        </div>
+                        <div class="guide-item">
+                            <div class="guide-icon">❤️</div>
+                            <div class="guide-content">
+                                <div class="guide-text"><span class="emotion-tag">রোমান্টিক কল্পনা</span></div>
+                            </div>
+                        </div>
+                        <div class="volume-indicator">
+                            <span>ভলিউম:</span>
+                            <div class="volume-bar">
+                                <div class="volume-fill" style="width: 90%"></div>
+                            </div>
+                            <span>90%</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="lyric-line" onclick="markComplete(this)">
+                    <div class="lyric-text">হাতে হাত রেখে বলো তুমি ভালোবাসো</div>
+                    <div class="guide-info show-simple">
+                        <div class="guide-item">
+                            <div class="guide-icon">⭐</div>
+                            <div class="guide-content">
+                                <div class="guide-text">আবেগময়, "ভালোবাসো" তে বেশি সময় - খুব গুরুত্বপূর্ণ!</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="guide-info show-detailed">
+                        <div class="guide-item">
+                            <div class="guide-icon">🎵</div>
+                            <div class="guide-content">
+                                <div class="guide-label">স্টাইল</div>
+                                <div class="guide-text">আবেগময়, কিন্তু নরম</div>
+                            </div>
+                        </div>
+                        <div class="guide-item">
+                            <div class="guide-icon">💡</div>
+                            <div class="guide-content">
+                                <div class="guide-label">টিপস</div>
+                                <div class="guide-text">"ভালোবাসো" - এই শব্দে বেশি সময় নিন</div>
+                            </div>
+                        </div>
+                        <div class="guide-item">
+                            <div class="guide-icon">⭐</div>
+                            <div class="guide-content">
+                                <div class="guide-label">বিশেষ</div>
+                                <div class="guide-text">খুব গুরুত্বপূর্ণ লাইন - প্রেমের স্বীকারোক্তি!</div>
+                            </div>
+                        </div>
+                        <div class="guide-item">
+                            <div class="guide-icon">❤️</div>
+                            <div class="guide-content">
+                                <div class="guide-text"><span class="emotion-tag">প্রেমের স্বীকারোক্তি</span></div>
+                            </div>
+                        </div>
+                        <div class="volume-indicator">
+                            <span>ভলিউম:</span>
+                            <div class="volume-bar">
+                                <div class="volume-fill" style="width: 92%"></div>
+                            </div>
+                            <span>92%</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="lyric-line" onclick="markComplete(this)">
+                    <div class="lyric-text">শুধু তোমার, হতে চাই আমি</div>
+                    <div class="guide-info show-simple">
+                        <div class="guide-item">
+                            <div class="guide-icon">🎵</div>
+                            <div class="guide-content">
+                                <div class="guide-text">জোরালো কিন্তু মিষ্টি, "শুধু তোমার" জোর দিন</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="guide-info show-detailed">
+                        <div class="guide-item">
+                            <div class="guide-icon">🎵</div>
+                            <div class="guide-content">
+                                <div class="guide-label">স্টাইল</div>
+                                <div class="guide-text">জোরালো কিন্তু মিষ্টি</div>
+                            </div>
+                        </div>
+                        <div class="guide-item">
+                            <div class="guide-icon">💡</div>
+                            <div class="guide-content">
+                                <div class="guide-label">টিপস</div>
+                                <div class="guide-text">"শুধু তোমার" - জোর দিয়ে বলুন</div>
+                            </div>
+                        </div>
+                        <div class="guide-item">
+                            <div class="guide-icon">🫁</div>
+                            <div class="guide-content">
+                                <div class="guide-label">শ্বাস</div>
+                                <div class="guide-text">লাইন শেষে ছোট শ্বাস</div>
+                            </div>
+                        </div>
+                        <div class="volume-indicator">
+                            <span>ভলিউম:</span>
+                            <div class="volume-bar">
+                                <div class="volume-fill" style="width: 95%"></div>
+                            </div>
+                            <span>95%</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="lyric-line" onclick="markComplete(this)">
+                    <div class="lyric-text">তোমার হাসি, তোমার কথা</div>
+                    <div class="guide-info show-simple">
+                        <div class="guide-item">
+                            <div class="guide-icon">🎵</div>
+                            <div class="guide-content">
+                                <div class="guide-text">খুশি, উজ্জ্বল - দুটো জিনিস গুনছেন</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="guide-info show-detailed">
+                        <div class="guide-item">
+                            <div class="guide-icon">🎵</div>
+                            <div class="guide-content">
+                                <div class="guide-label">স্টাইল</div>
+                                <div class="guide-text">খুশি, উজ্জ্বল</div>
+                            </div>
+                        </div>
+                        <div class="guide-item">
+                            <div class="guide-icon">💡</div>
+                            <div class="guide-content">
+                                <div class="guide-label">টিপস</div>
+                                <div class="guide-text">দুটো জিনিস গুনছেন - ভাবটা আনুন</div>
+                            </div>
+                        </div>
+                        <div class="guide-item">
+                            <div class="guide-icon">❤️</div>
+                            <div class="guide-content">
+                                <div class="guide-text"><span class="emotion-tag">আনন্দময়</span></div>
+                            </div>
+                        </div>
+                        <div class="volume-indicator">
+                            <span>ভলিউম:</span>
+                            <div class="volume-bar">
+                                <div class="volume-fill" style="width: 88%"></div>
+                            </div>
+                            <span>88%</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="lyric-line" onclick="markComplete(this)">
+                    <div class="lyric-text">মনে মোর বাজে গান</div>
+                    <div class="guide-info show-simple">
+                        <div class="guide-item">
+                            <div class="guide-icon">🎵</div>
+                            <div class="guide-content">
+                                <div class="guide-text">মিউজিক্যাল, "বাজে গান" মেলোডিক করে</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="guide-info show-detailed">
+                        <div class="guide-item">
+                            <div class="guide-icon">🎵</div>
+                            <div class="guide-content">
+                                <div class="guide-label">স্টাইল</div>
+                                <div class="guide-text">মিউজিক্যাল, সুরেলা</div>
+                            </div>
+                        </div>
+                        <div class="guide-item">
+                            <div class="guide-icon">💡</div>
+                            <div class="guide-content">
+                                <div class="guide-label">টিপস</div>
+                                <div class="guide-text">"বাজে গান" - একটু মেলোডিক করে</div>
+                            </div>
+                        </div>
+                        <div class="guide-item">
+                            <div class="guide-icon">❤️</div>
+                            <div class="guide-content">
+                                <div class="guide-text"><span class="emotion-tag">সঙ্গীতময়</span></div>
+                            </div>
+                        </div>
+                        <div class="volume-indicator">
+                            <span>ভলিউম:</span>
+                            <div class="volume-bar">
+                                <div class="volume-fill" style="width: 85%"></div>
+                            </div>
+                            <span>85%</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="lyric-line" onclick="markComplete(this)">
+                    <div class="lyric-text">এই যে প্রেম, এই যে স্বপ্ন</div>
+                    <div class="guide-info show-simple">
+                        <div class="guide-item">
+                            <div class="guide-icon">🎵</div>
+                            <div class="guide-content">
+                                <div class="guide-text">রোমান্টিক, মাঝখানে ছোট বিরতি</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="guide-info show-detailed">
+                        <div class="guide-item">
+                            <div class="guide-icon">🎵</div>
+                            <div class="guide-content">
+                                <div class="guide-label">স্টাইল</div>
+                                <div class="guide-text">দুটো জিনিসের তালিকা - একই টোন</div>
+                            </div>
+                        </div>
+                        <div class="guide-item">
+                            <div class="guide-icon">💡</div>
+                            <div class="guide-content">
+                                <div class="guide-label">টিপস</div>
+                                <div class="guide-text">মাঝখানে ছোট্ট বিরতি রাখুন</div>
+                            </div>
+                        </div>
+                        <div class="guide-item">
+                            <div class="guide-icon">❤️</div>
+                            <div class="guide-content">
+                                <div class="guide-text"><span class="emotion-tag">রোমান্টিক</span></div>
+                            </div>
+                        </div>
+                        <div class="volume-indicator">
+                            <span>ভলিউম:</span>
+                            <div class="volume-bar">
+                                <div class="volume-fill" style="width: 87%"></div>
+                            </div>
+                            <span>87%</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="lyric-line" onclick="markComplete(this)">
+                    <div class="lyric-text">চাই শুধু তোমার সাথ</div>
+                    <div class="guide-info show-simple">
+                        <div class="guide-item">
+                            <div class="guide-icon">⭐</div>
+                            <div class="guide-content">
+                                <div class="guide-text">শেষ লাইন - "তোমার সাথ" লম্বা - পারফেক্ট শেষ!</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="guide-info show-detailed">
+                        <div class="guide-item">
+                            <div class="guide-icon">🎵</div>
+                            <div class="guide-content">
+                                <div class="guide-label">স্টাইল</div>
+                                <div class="guide-text">শেষ লাইন - ভালো করে শেষ করুন</div>
+                            </div>
+                        </div>
+                        <div class="guide-item">
+                            <div class="guide-icon">💡</div>
+                            <div class="guide-content">
+                                <div class="guide-label">টিপস</div>
+                                <div class="guide-text">"তোমার সাথ" - একটু লম্বা করুন</div>
+                            </div>
+                        </div>
+                        <div class="guide-item">
+                            <div class="guide-icon">⭐</div>
+                            <div class="guide-content">
+                                <div class="guide-label">বিশেষ</div>
+                                <div class="guide-text">কোরাস শেষ - পারফেক্ট হতে হবে!</div>
+                            </div>
+                        </div>
+                        <div class="guide-item">
+                            <div class="guide-icon">🫁</div>
+                            <div class="guide-content">
+                                <div class="guide-label">শ্বাস</div>
+                                <div class="guide-text">পরের ভার্সের জন্য শ্বাস নিন</div>
+                            </div>
+                        </div>
+                        <div class="volume-indicator">
+                            <span>ভলিউম:</span>
+                            <div class="volume-bar">
+                                <div class="volume-fill" style="width: 90%"></div>
+                            </div>
+                            <span>90%</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- BRIDGE -->
+            <div class="section" id="bridge">
+                <div class="section-header">🔥 BRIDGE - মধ্যবর্তী বিশেষ অংশ (ক্লাইম্যাক্স!)</div>
+                
+                <div class="lyric-line" onclick="markComplete(this)">
+                    <div class="lyric-text">সকালের রোদ্দুরে তোমার নাম</div>
+                    <div class="guide-info show-simple">
+                        <div class="guide-item">
+                            <div class="guide-icon">⭐</div>
+                            <div class="guide-content">
+                                <div class="guide-text">নরম থেকে শুরু, ধীরে ধীরে বাড়ান - নতুন স্টাইল!</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="guide-info show-detailed">
+                        <div class="guide-item">
+                            <div class="guide-icon">🎵</div>
+                            <div class="guide-content">
+                                <div class="guide-label">স্টাইল</div>
+                                <div class="guide-text">নরম থেকে শুরু, ধীরে ধীরে বাড়ান</div>
+                            </div>
+                        </div>
+                        <div class="guide-item">
+                            <div class="guide-icon">💡</div>
+                            <div class="guide-content">
+                                <div class="guide-label">টিপস</div>
+                                <div class="guide-text">একটু আলাদা টোন চেষ্টা করুন</div>
+                            </div>
+                        </div>
+                        <div class="guide-item">
+                            <div class="guide-icon">⭐</div>
+                            <div class="guide-content">
+                                <div class="guide-label">বিশেষ</div>
+                                <div class="guide-text">এখানে গানে বৈচিত্র্য আনুন!</div>
+                            </div>
+                        </div>
+                        <div class="guide-item">
+                            <div class="guide-icon">❤️</div>
+                            <div class="guide-content">
+                                <div class="guide-text"><span class="emotion-tag">নতুন শুরু</span><span class="emotion-tag">তাজা</span></div>
+                            </div>
+                        </div>
+                        <div class="volume-indicator">
+                            <span>ভলিউম:</span>
+                            <div class="volume-bar">
+                                <div class="volume-fill" style="width: 75%"></div>
+                            </div>
+                            <span>75%</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="lyric-line" onclick="markComplete(this)">
+                    <div class="lyric-text">সন্ধ্যার তারায় তোমার ছবি</div>
+                    <div class="guide-info show-simple">
+                        <div class="guide-item">
+                            <div class="guide-icon">🎵</div>
+                            <div class="guide-content">
+                                <div class="guide-text">ভলিউম বাড়ান, "তারায়" উচ্চতা বাড়ান</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="guide-info show-detailed">
+                        <div class="guide-item">
+                            <div class="guide-icon">🎵</div>
+                            <div class="guide-content">
+                                <div class="guide-label">স্টাইল</div>
+                                <div class="guide-text">একটু ভলিউম বাড়ান</div>
+                            </div>
+                        </div>
+                        <div class="guide-item">
+                            <div class="guide-icon">💡</div>
+                            <div class="guide-content">
+                                <div class="guide-label">টিপস</div>
+                                <div class="guide-text">"তারায়" - উচ্চতা বাড়ান</div>
+                            </div>
+                        </div>
+                        <div class="guide-item">
+                            <div class="guide-icon">❤️</div>
+                            <div class="guide-content">
+                                <div class="guide-text"><span class="emotion-tag">রোমান্টিক</span></div>
+                            </div>
+                        </div>
+                        <div class="volume-indicator">
+                            <span>ভলিউম:</span>
+                            <div class="volume-bar">
+                                <div class="volume-fill" style="width: 88%"></div>
+                            </div>
+                            <span>88%</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="lyric-line" onclick="markComplete(this)">
+                    <div class="lyric-text">জীবনের প্রতিটা মুহূর্তে</div>
+                    <div class="guide-info show-simple">
+                        <div class="guide-item">
+                            <div class="guide-icon">🎵</div>
+                            <div class="guide-content">
+                                <div class="guide-text">জোরালো, আবেগময় - প্রতিটা শব্দ ক্লিয়ার</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="guide-info show-detailed">
+                        <div class="guide-item">
+                            <div class="guide-icon">🎵</div>
+                            <div class="guide-content">
+                                <div class="guide-label">স্টাইল</div>
+                                <div class="guide-text">জোরালো, আবেগময়</div>
+                            </div>
+                        </div>
+                        <div class="guide-item">
+                            <div class="guide-icon">💡</div>
+                            <div class="guide-content">
+                                <div class="guide-label">টিপস</div>
+                                <div class="guide-text">প্রতিটা শব্দ ক্লিয়ার করুন</div>
+                            </div>
+                        </div>
+                        <div class="guide-item">
+                            <div class="guide-icon">❤️</div>
+                            <div class="guide-content">
+                                <div class="guide-text"><span class="emotion-tag">দৃঢ় সংকল্প</span></div>
+                            </div>
+                        </div>
+                        <div class="volume-indicator">
+                            <span>ভলিউম:</span>
+                            <div class="volume-bar">
+                                <div class="volume-fill" style="width: 95%"></div>
+                            </div>
+                            <span>95%</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="lyric-line" onclick="markComplete(this)">
+                    <div class="lyric-text">চাই তোমাকে, শুধু তোমাকে</div>
+                    <div class="guide-info show-simple">
+                        <div class="guide-item">
+                            <div class="guide-icon">🔥</div>
+                            <div class="guide-content">
+                                <div class="guide-text">সবচেয়ে জোরালো! "তোমাকে" দুইবার - দ্বিতীয়বার আরো জোরে! ক্লাইম্যাক্স!</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="guide-info show-detailed">
+                        <div class="guide-item">
+                            <div class="guide-icon">🎵</div>
+                            <div class="guide-content">
+                                <div class="guide-label">স্টাইল</div>
+                                <div class="guide-text">সবচেয়ে জোরালো - চূড়ান্ত আবেগ!</div>
+                            </div>
+                        </div>
+                        <div class="guide-item">
+                            <div class="guide-icon">💡</div>
+                            <div class="guide-content">
+                                <div class="guide-label">টিপস</div>
+                                <div class="guide-text">"তোমাকে" দুইবার - দ্বিতীয়বার আরো জোরে</div>
+                            </div>
+                        </div>
+                        <div class="guide-item">
+                            <div class="guide-icon">🔥</div>
+                            <div class="guide-content">
+                                <div class="guide-label">ক্লাইম্যাক্স!</div>
+                                <div class="guide-text">এটা গানের সবচেয়ে উচ্চ পয়েন্ট - সব দিয়ে গান!</div>
+                            </div>
+                        </div>
+                        <div class="guide-item">
+                            <div class="guide-icon">🫁</div>
+                            <div class="guide-content">
+                                <div class="guide-label">শ্বাস ⚠️</div>
+                                <div class="guide-text">এরপর ভালো শ্বাস - শেষ কোরাস আসছে!</div>
+                            </div>
+                        </div>
+                        <div class="guide-item">
+                            <div class="guide-icon">❤️</div>
+                            <div class="guide-content">
+                                <div class="guide-text"><span class="emotion-tag">প্রেমের ঘোষণা</span></div>
+                            </div>
+                        </div>
+                        <div class="volume-indicator">
+                            <span>ভলিউম:</span>
+                            <div class="volume-bar">
+                                <div class="volume-fill" style="width: 100%"></div>
+                            </div>
+                            <span>100%</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- TIPS BOX -->
+            <div class="tips-box">
+                <h3>🎤 দ্রুত টিপস রেকর্ডিংয়ের জন্য:</h3>
+                <ul>
+                    <li><strong>শ্বাস নিয়ন্ত্রণ:</strong> নাক দিয়ে গভীর শ্বাস নিন, পেট থেকে গান</li>
+                    <li><strong>উচ্চারণ:</strong> প্রতিটা শব্দ পরিষ্কার বলুন, তাড়াহুড়ো নয়</li>
+                    <li><strong>আবেগ:</strong> গানের অর্থ বুঝে গান - অতিরিক্ত নয়, স্বাভাবিক</li>
+                    <li><strong>ভলিউম:</strong> ভার্স নরম (60%), কোরাস জোরালো (90%), ব্রিজ সবচেয়ে বেশি (100%)</li>
+                    <li><strong>রেকর্ডিংয়ের আগে:</strong> হালকা গরম পানি পান, ভয়েস ওয়ার্ম-আপ করুন</li>
+                    <li><strong>মাইক দূরত্ব:</strong> ৬-১০ ইঞ্চি দূরে থাকুন, জোরে গাইলে একটু দূরে যান</li>
+                    <li><strong>ভুল হলে:</strong> ঘাবড়াবেন না - আবার করুন! একই লাইন ২-৩ বার করুন</li>
+                    <li><strong>প্র্যাকটিস:</strong> প্রথমবারে পারফেক্ট না - ধৈর্য রাখুন, মজা করুন!</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        let isDetailMode = false;
+        let completedLines = new Set();
+        
+        function toggleDetailMode() {
+            isDetailMode = !isDetailMode;
+            const content = document.getElementById('mainContent');
+            const btn = document.getElementById('detailBtnText');
+            
+            if (isDetailMode) {
+                content.classList.add('detailed-mode');
+                btn.textContent = 'সিম্পল ভিউ দেখুন';
+            } else {
+                content.classList.remove('detailed-mode');
+                btn.textContent = 'বিস্তারিত গাইড দেখুন';
+            }
+        }
+        
+        function scrollToSection(sectionId) {
+            const section = document.getElementById(sectionId);
+            if (section) {
+                section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        }
+        
+        function markComplete(element) {
+            element.classList.toggle('active');
+            
+            // Update progress
+            const allLines = document.querySelectorAll('.lyric-line');
+            const activeLines = document.querySelectorAll('.lyric-line.active');
+            const progress = (activeLines.length / allLines.length) * 100;
+            
+            const progressFill = document.getElementById('progressFill');
+            progressFill.style.width = progress + '%';
+            progressFill.textContent = Math.round(progress) + '%';
+        }
+        
+        function resetProgress() {
+            const allLines = document.querySelectorAll('.lyric-line');
+            allLines.forEach(line => line.classList.remove('active'));
+            
+            const progressFill = document.getElementById('progressFill');
+            progressFill.style.width = '0%';
+            progressFill.textContent = '0%';
+        }
+        
+        // Animate sections on scroll
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animationDelay = '0s';
+                }
+            });
+        }, { threshold: 0.1 });
+        
+        document.querySelectorAll('.section').forEach(section => {
+            observer.observe(section);
+        });
+    </script>
+</body>
+</html>
